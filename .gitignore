@@ -42,5 +42,12 @@ Thumbs.db
 google-services.json
 *.secret
 
+# Backup files
+*.backup
+
+# Temporary session files
+jules_session*.zip
+jules_session_extracted/
+
 # Test outputs
 test-results/
