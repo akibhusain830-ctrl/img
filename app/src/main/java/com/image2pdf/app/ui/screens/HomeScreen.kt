@@ -26,7 +26,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.image2pdf.app.R
+import com.image2pdf.app.viewmodel.HomeViewModel
 import com.image2pdf.utils.FileManager
 import com.image2pdf.utils.PdfFile
 import kotlinx.coroutines.launch
@@ -55,12 +57,12 @@ fun HomeScreen(
     onGalleryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onRecentPdfClick: (PdfFile) -> Unit,
-    onQuickAction: ((String) -> Unit)? = null // New callback for quick actions
+    onQuickAction: ((String) -> Unit)? = null, // New callback for quick actions
+    viewModel: HomeViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-
-    var recentPdfs by remember { mutableStateOf<List<PdfFile>>(emptyList()) }
+    
+    val recentPdfs by viewModel.recentPdfs.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Home, 1 = Files
     var showSearchDialog by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
@@ -79,11 +81,9 @@ fun HomeScreen(
         )
     }
 
-    // Load recent PDFs
+    // Refresh PDFs when screen is shown
     LaunchedEffect(Unit) {
-        scope.launch {
-            recentPdfs = FileManager.getRecentPdfs(context, limit = 20)
-        }
+        viewModel.loadRecentPdfs()
     }
 
     Scaffold(
@@ -186,17 +186,8 @@ fun HomeScreen(
                     onClick = {
                         val pdf = pdfToDelete
                         if (pdf != null) {
-                            try {
-                                if (pdf.file.delete()) {
-                                    android.widget.Toast.makeText(context, "Deleted: ${pdf.name}", android.widget.Toast.LENGTH_SHORT).show()
-                                    // Refresh list
-                                    scope.launch {
-                                        recentPdfs = FileManager.getRecentPdfs(context, limit = 20)
-                                    }
-                                }
-                            } catch (e: Exception) {
-                                android.widget.Toast.makeText(context, "Failed to delete", android.widget.Toast.LENGTH_SHORT).show()
-                            }
+                            viewModel.deletePdf(pdf)
+                            android.widget.Toast.makeText(context, "Deleted: ${pdf.name}", android.widget.Toast.LENGTH_SHORT).show()
                         }
                         showDeleteDialog = false
                         pdfToDelete = null
@@ -227,15 +218,7 @@ fun HomeScreen(
             },
             confirmButton = {
                 Button(onClick = {
-                    val intent = Intent(Intent.ACTION_SENDTO).apply {
-                        data = android.net.Uri.parse("mailto:gamearcade199@gmail.com")
-                        putExtra(Intent.EXTRA_SUBJECT, "PixScan Support Request")
-                    }
-                    try {
-                        context.startActivity(intent)
-                    } catch (e: Exception) {
-                        android.widget.Toast.makeText(context, context.getString(R.string.settings_email_no_app), android.widget.Toast.LENGTH_SHORT).show()
-                    }
+                    viewModel.sendSupportEmail()
                     showContactDialog = false
                 }) {
                     Icon(Icons.Default.Email, contentDescription = null)

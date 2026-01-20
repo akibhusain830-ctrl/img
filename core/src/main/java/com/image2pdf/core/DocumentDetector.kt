@@ -100,34 +100,48 @@ object DocumentDetector {
         
         return IntArray(pixels.size) { i ->
             val pixel = pixels[i]
-            val r = Color.red(pixel)
-            val g = Color.green(pixel)
-            val b = Color.blue(pixel)
-            // Luminosity method
-            (0.299 * r + 0.587 * g + 0.114 * b).toInt()
+            val r = (pixel shr 16) and 0xFF
+            val g = (pixel shr 8) and 0xFF
+            val b = pixel and 0xFF
+            // Luminosity method: 0.299 * R + 0.587 * G + 0.114 * B
+            // Using integer approximation: (77 * R + 150 * G + 29 * B) >> 8
+            ((77 * r + 150 * g + 29 * b) shr 8)
         }
     }
 
     private fun gaussianBlur(input: IntArray, width: Int, height: Int): IntArray {
-        // Simple 3x3 Gaussian kernel
-        val kernel = floatArrayOf(
-            1f/16, 2f/16, 1f/16,
-            2f/16, 4f/16, 2f/16,
-            1f/16, 2f/16, 1f/16
-        )
+        // Separable 3x3 Gaussian kernel: [1, 2, 1] / 4
+        // Applied horizontally then vertically. O(2K) instead of O(K^2).
         
+        val temp = IntArray(input.size)
         val output = IntArray(input.size)
         
-        for (y in 1 until height - 1) {
+        // Horizontal pass
+        for (y in 0 until height) {
+            val rowOffset = y * width
+            // Handle edges by copying
+            temp[rowOffset] = input[rowOffset]
+            temp[rowOffset + width - 1] = input[rowOffset + width - 1]
+            
             for (x in 1 until width - 1) {
-                var sum = 0f
-                var ki = 0
-                for (ky in -1..1) {
-                    for (kx in -1..1) {
-                        sum += input[(y + ky) * width + (x + kx)] * kernel[ki++]
-                    }
-                }
-                output[y * width + x] = sum.toInt().coerceIn(0, 255)
+                val idx = rowOffset + x
+                // Kernel: 1*left + 2*center + 1*right
+                val sum = input[idx - 1] + (input[idx] shl 1) + input[idx + 1]
+                temp[idx] = sum shr 2 // Divide by 4
+            }
+        }
+        
+        // Vertical pass
+        for (x in 0 until width) {
+            // Handle edges by copying
+            output[x] = temp[x]
+            output[(height - 1) * width + x] = temp[(height - 1) * width + x]
+            
+            for (y in 1 until height - 1) {
+                val idx = y * width + x
+                // Kernel: 1*top + 2*center + 1*bottom
+                val sum = temp[idx - width] + (temp[idx] shl 1) + temp[idx + width]
+                output[idx] = sum shr 2 // Divide by 4
             }
         }
         
@@ -135,29 +149,35 @@ object DocumentDetector {
     }
 
     private fun sobelEdgeDetection(input: IntArray, width: Int, height: Int): IntArray {
-        // Sobel kernels
-        val sobelX = intArrayOf(-1, 0, 1, -2, 0, 2, -1, 0, 1)
-        val sobelY = intArrayOf(-1, -2, -1, 0, 0, 0, 1, 2, 1)
+        // Sobel kernels are separable too, but implementing directly is fine for 3x3.
+        // Gx = [-1, 0, 1; -2, 0, 2; -1, 0, 1]
+        // Gy = [-1, -2, -1; 0, 0, 0; 1, 2, 1]
         
         val output = IntArray(input.size)
         
+        // Skip borders
         for (y in 1 until height - 1) {
+            val rowOffset = y * width
+            val topRow = rowOffset - width
+            val bottomRow = rowOffset + width
+            
             for (x in 1 until width - 1) {
-                var gx = 0
-                var gy = 0
-                var ki = 0
+                // Gx
+                // -1 * tl + 1 * tr
+                // -2 * l  + 2 * r
+                // -1 * bl + 1 * br
+                val gx = -input[topRow + x - 1] + input[topRow + x + 1] -
+                         (input[rowOffset + x - 1] shl 1) + (input[rowOffset + x + 1] shl 1) -
+                         input[bottomRow + x - 1] + input[bottomRow + x + 1]
                 
-                for (ky in -1..1) {
-                    for (kx in -1..1) {
-                        val pixel = input[(y + ky) * width + (x + kx)]
-                        gx += pixel * sobelX[ki]
-                        gy += pixel * sobelY[ki]
-                        ki++
-                    }
-                }
+                // Gy
+                // -1 * tl - 2 * t - 1 * tr
+                // 1 * bl + 2 * b + 1 * br
+                val gy = -input[topRow + x - 1] - (input[topRow + x] shl 1) - input[topRow + x + 1] +
+                         input[bottomRow + x - 1] + (input[bottomRow + x] shl 1) + input[bottomRow + x + 1]
                 
                 val magnitude = sqrt((gx * gx + gy * gy).toDouble()).toInt()
-                output[y * width + x] = magnitude.coerceAtMost(255)
+                output[rowOffset + x] = magnitude.coerceAtMost(255)
             }
         }
         
@@ -166,14 +186,17 @@ object DocumentDetector {
 
     private fun findLargestQuadrilateral(edges: IntArray, width: Int, height: Int): DocumentCorners? {
         // Threshold edges to binary
-        val threshold = edges.average() * 1.5
-        val binary = edges.map { if (it > threshold) 255 else 0 }.toIntArray()
+        val average = edges.average()
+        val threshold = (average * 1.5).toInt()
         
         // Find edge points
-        val edgePoints = mutableListOf<Point>()
+        // Pre-allocate assuming ~5% of pixels might be edges
+        val edgePoints = ArrayList<Point>(width * height / 20)
+        
         for (y in 0 until height) {
+            val rowOffset = y * width
             for (x in 0 until width) {
-                if (binary[y * width + x] > 0) {
+                if (edges[rowOffset + x] > threshold) {
                     edgePoints.add(Point(x.toFloat(), y.toFloat()))
                 }
             }
@@ -275,13 +298,6 @@ object DocumentDetector {
         return DocumentCorners(topLeft, topRight, bottomRight, bottomLeft)
     }
 
-    /**
-     * Applies perspective transform to correct document skew.
-     * @param source Source bitmap
-     * @param corners The four corners of the document
-     * @param outputWidth Desired output width
-     * @param outputHeight Desired output height
-     */
     /**
      * Applies perspective transform to correct document skew.
      * @param source Source bitmap
