@@ -1,0 +1,46 @@
+# Built files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local configuration
+local.properties
+*.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Signing
+*.jks
+*.keystore
+keystore.properties
+
+# Logs
+*.log
+build_*.txt
+
+# Release artifacts (AAB/APK should not be in git)
+release/
+**/release/*.aab
+**/release/*.apk
+gradle.zip
+gradle-*/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+google-services.json
+*.secret
+
+# Test outputs
+test-results/

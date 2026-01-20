@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- AdMob and other common libraries sometimes need exceptions for specific domains if they use HTTP internally, 
+         but it's better to enforce strict HTTPS by default. -->
+</network-security-config>

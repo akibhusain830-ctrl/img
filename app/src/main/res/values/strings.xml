@@ -1,0 +1,190 @@
+<resources>
+    <string name="app_name">PixScan</string>
+    
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Offline Conversion</string>
+    <string name="onboarding_desc_1">Convert images to PDF completely offline. No login required.</string>
+    <string name="onboarding_title_2">Auto-Crop &amp; Clean Scans</string>
+    <string name="onboarding_desc_2">Smart document detection and professional filters for crisp scans.</string>
+    <string name="onboarding_title_3">Export &amp; Share Instantly</string>
+    <string name="onboarding_desc_3">Save to device or share directly to any app.</string>
+    <string name="onboarding_allow_permissions">Allow Camera &amp; Storage</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get Started</string>
+    
+    <!-- Home Screen -->
+    <string name="home_camera">Camera</string>
+    <string name="home_gallery">Gallery</string>
+    <string name="home_recent_pdfs">Recent PDFs</string>
+    <string name="home_no_recent">No recent exports</string>
+    
+    <!-- Camera Screen -->
+    <string name="camera_flash">Flash</string>
+    <string name="camera_capture">Capture</string>
+    <string name="camera_auto_capture">Auto-capture when document detected</string>
+    
+    <!-- Edit Stack -->
+    <string name="edit_pages">Edit Pages</string>
+    <string name="edit_add_page">Add Page</string>
+    <string name="edit_rotate">Rotate</string>
+    <string name="edit_crop">Crop</string>
+    <string name="edit_filter">Filter</string>
+    <string name="edit_delete">Delete</string>
+    <string name="edit_delete_confirm">Delete this page?</string>
+    <string name="edit_next">Next</string>
+    
+    <!-- Crop Editor -->
+    <string name="crop_adjust">Adjust Crop</string>
+    <string name="crop_reset">Reset</string>
+    <string name="crop_apply">Apply</string>
+    
+    <!-- Filters -->
+    <string name="filter_original">Original</string>
+    <string name="filter_auto">Auto</string>
+    <string name="filter_grayscale">Grayscale</string>
+    <string name="filter_bw">B/W</string>
+    <string name="filter_text">Text+</string>
+    
+    <!-- Export Screen -->
+    <string name="export_title">Export PDF</string>
+    <string name="export_filename">File name</string>
+    <string name="export_quality">Quality</string>
+    <string name="export_quality_high">High</string>
+    <string name="export_quality_medium">Medium</string>
+    <string name="export_quality_small">Small</string>
+    <string name="export_estimated_size">Estimated size: %s</string>
+    <string name="export_watermark_notice">Free version includes ads</string>
+    <string name="export_watch_ad">Watch a short ad to support us (optional)</string>
+    <string name="export_remove_forever">Remove Ads — %s (one-time)</string>
+    <string name="export_continue_with_watermark">Continue with ads</string>
+    <string name="export_button">Export</string>
+    <string name="export_creating">Creating PDF…</string>
+    <string name="export_processing_page">Processing page %1$d of %2$d</string>
+    <string name="export_cancel">Cancel</string>
+    
+    <!-- Export Success -->
+    <string name="success_title">PDF Created!</string>
+    <string name="success_share">Share</string>
+    <string name="success_open">Open</string>
+    <string name="success_create_another">Create Another</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_default_quality">Default Quality</string>
+    <string name="settings_default_page_size">Default Page Size</string>
+    <string name="settings_low_memory_mode">Low-Memory Mode</string>
+    <string name="settings_low_memory_desc">Reduces preview quality for better performance</string>
+    <string name="settings_manage_purchase">Manage Purchase</string>
+    <string name="settings_restore_purchase">Restore Purchase</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_contact_support">Contact Support</string>
+    <string name="settings_version">Version %s</string>
+    
+    <!-- Purchase -->
+    <string name="purchase_title">Remove Ads Forever</string>
+    <string name="purchase_benefit_no_ads">No more ads ever</string>
+    <string name="purchase_benefit_no_watermark">Unlimited ad-free experience</string>
+    <string name="purchase_benefit_merge">Support development</string>
+    <string name="purchase_price">Price: %s (one-time)</string>
+    <string name="purchase_buy_now">Buy Now</string>
+    <string name="purchase_cancel">Cancel</string>
+    <string name="purchase_success">Purchase successful!</string>
+    <string name="purchase_restored">Purchase restored!</string>
+    <string name="purchase_error">Purchase failed. Please try again.</string>
+    
+    <!-- Permissions (Play Store compliant rationale) -->
+    <string name="permission_camera_title">Camera Access</string>
+    <string name="permission_camera_desc">PixScan needs camera access to photograph documents and convert them to PDF. Your photos are processed entirely on your device and never uploaded to any server.</string>
+    <string name="permission_storage_title">Storage Access</string>
+    <string name="permission_storage_desc">PixScan needs storage access to save your PDF files to your device and let you import images from your gallery. All files stay on your device.</string>
+    <string name="permission_grant">Allow Access</string>
+    <string name="permission_denied">Permission denied. Please enable in Settings to use this feature.</string>
+    <string name="permission_why_needed">Why is this needed?</string>
+    <string name="permission_privacy_note">Your images and PDFs never leave your device. We process everything locally.</string>
+    
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_export_failed">Export failed. Please try again.</string>
+    <string name="error_low_memory">Low memory. Try enabling Low-Memory Mode in Settings.</string>
+    <string name="error_no_images">No images selected</string>
+    
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="retry">Retry</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    
+    <!-- Export Success Screen -->
+    <string name="success_conversion_title">Image to PDF Conversion\nSuccessful!</string>
+    <string name="success_conversion_stats">Conversion Stats</string>
+    <string name="success_file_name">File Name</string>
+    <string name="success_file_size">File Size</string>
+    <string name="success_created">Created</string>
+    <string name="success_more_features">More Features</string>
+    <string name="success_open_with">Open With</string>
+    <string name="success_save_location">Save Location</string>
+    <string name="success_save_location_toast">Saved to: Documents/PixScan</string>
+    <string name="success_whatsapp">WhatsApp</string>
+    <string name="success_whatsapp_not_installed">WhatsApp not installed</string>
+    <string name="success_feedback_question">Is PDF Converter easy to use?</string>
+    <string name="success_rate_us">Rate us on Play Store</string>
+    <string name="success_thanks_feedback">Thanks for feedback!</string>
+    
+    <!-- PDF Tools -->
+    <string name="pdf_import">Import PDF</string>
+    <string name="pdf_merge">Merge PDFs</string>
+    <string name="pdf_to_jpg">PDF to JPG</string>
+    <string name="pdf_compress">Compress PDF</string>
+    <string name="pdf_no_editor">No PDF editor found. Install Adobe Acrobat or similar app.</string>
+
+    <!-- Additional Settings Strings -->
+    <string name="settings_share_app">Share App</string>
+    <string name="settings_share_text">Check out this amazing PDF converter app!</string>
+    <string name="settings_remove_ads">Remove Ads</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="settings_request_feature">Request a new feature</string>
+    <string name="settings_version_title">Version</string>
+    <string name="settings_email_no_app">No email app found</string>
+
+    <!-- Additional Export Success Strings -->
+    <string name="success_stats_title">Conversion Stats</string>
+    <string name="success_file_name_label">File Name</string>
+    <string name="success_file_size_label">File Size</string>
+    <string name="success_created_label">Created</string>
+    <string name="success_share_button">Share</string>
+    <string name="success_open_button">Open</string>
+    <string name="success_whatsapp_label">WhatsApp</string>
+    <string name="success_whatsapp_error">WhatsApp not installed</string>
+    <string name="success_open_with_label">Open With</string>
+    <string name="success_save_location_label">Save Location</string>
+
+    <!-- Home Screen -->
+    <string name="home_search">Search</string>
+    <string name="home_contact_support">Contact Support</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_delete_title">Delete File</string>
+    <string name="home_delete_msg">Are you sure you want to delete \"%1$s\"? This cannot be undone.</string>
+    <string name="home_empty_title">No PDFs yet</string>
+    <string name="home_empty_subtitle">Tap + to create your first PDF</string>
+    <string name="home_search_title">Search PDFs</string>
+    <string name="home_search_label">Search by name</string>
+    <string name="home_no_results">No PDFs found</string>
+    <string name="home_sort">Sort</string>
+    <string name="home_sort_date">Date</string>
+    <string name="home_sort_name">Name</string>
+    <string name="home_sort_size">Size</string>
+    <string name="home_add">Add</string>
+
+    <!-- Purchase Screen -->
+    <string name="purchase_one_time">One-time purchase</string>
+    <string name="purchase_no_sub">No subscription required</string>
+    <string name="purchase_upgrade">Upgrade Now - %1$s</string>
+    <string name="purchase_restore">Restore Purchase</string>
+    <string name="purchase_pending_msg">Payment pending - you will get premium once payment completes</string>
+    <string name="purchase_not_available">Billing not available. Please try again later.</string>
+    <string name="purchase_checking">Checking for previous purchases...</string>
+</resources>
